@@ -76,7 +76,7 @@ jobs:
           mv artifacts htmlify-$VERSION
           tar czf htmlify_${VERSION}_linux-arm64-generic.tar.gz htmlify-$VERSION
       - name: Archive build artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: htmlify-linux-arm64-generic
           path: htmlify_*_linux-arm64-generic.tar.gz

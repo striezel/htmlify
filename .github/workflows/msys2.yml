@@ -71,7 +71,7 @@ jobs:
           mv artifacts htmlify-$VERSION
           "C:\Program Files\7-Zip\7z.exe" a -r htmlify_${VERSION}_win64.zip htmlify-$VERSION
       - name: Archive build artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: htmlify-msys2-${{matrix.msystem}}
           path: htmlify_*_win64.zip
