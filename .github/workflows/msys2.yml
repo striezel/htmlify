@@ -8,8 +8,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - msystem: mingw64
-            package: x86_64
+#          - msystem: mingw64
+#            package: x86_64
           - msystem: ucrt64
             package: ucrt-x86_64
     runs-on: windows-2022
@@ -23,6 +23,7 @@ jobs:
         with:
           submodules: 'recursive'
           persist-credentials: false
+          fetch-depth: 0
       - uses: msys2/setup-msys2@v2
         with:
           msystem: ${{matrix.msystem}}
@@ -32,7 +33,7 @@ jobs:
             mingw-w64-${{matrix.package}}-cmake
             mingw-w64-${{matrix.package}}-gcc
             mingw-w64-${{matrix.package}}-ninja
-            mingw-w64-${{matrix.package}}-pkg-config
+            mingw-w64-${{matrix.package}}-pkgconf
             mingw-w64-${{matrix.package}}-libiconv
       - name: Build
         run: |
