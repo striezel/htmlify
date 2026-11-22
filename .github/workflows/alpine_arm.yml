@@ -38,7 +38,7 @@ jobs:
           ln -s /usr/bin/node node24/bin/node
       # Checks-out the repository under $GITHUB_WORKSPACE.
       - name: Git checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: 'recursive'
           fetch-depth: 0
@@ -76,8 +76,9 @@ jobs:
           mv artifacts htmlify-$VERSION
           tar czf htmlify_${VERSION}_linux-arm64-generic.tar.gz htmlify-$VERSION
       - name: Archive build artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: htmlify-linux-arm64-generic
           path: htmlify_*_linux-arm64-generic.tar.gz
           if-no-files-found: error
+          archive: false
